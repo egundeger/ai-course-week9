@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafta 9: Research & Academic Writing with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --secondary: #059669;
+            --accent: #d97706;
+            --gold: #eab308;
+            --dark: #1f2937;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+            --text-dark: #111827;
+            --text-gray: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --academic: #1e40af;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #059669 50%, #d97706 100%);
+            color: white;
+            padding: 2.5rem 0;
+            box-shadow: 0 4px 20px rgba(30, 64, 175, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .academic-quote {
+            font-style: italic;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            border-left: 3px solid var(--gold);
+            padding-left: 1rem;
+        }
+
+        .instructor-info {
+            background: rgba(255,255,255,0.15);
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            height: 5px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.6rem 1.2rem;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: var(--academic);
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            padding: 2.5rem 0;
+        }
+
+        .section {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid var(--academic);
+        }
+
+        .section-icon {
+            font-size: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--academic);
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 1.8rem;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--academic);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card.research {
+            border-left-color: var(--secondary);
+            background: linear-gradient(to right, #f0fdf4 0%, var(--bg-light) 100%);
+        }
+
+        .card.writing {
+            border-left-color: var(--accent);
+            background: linear-gradient(to right, #fffbeb 0%, var(--bg-light) 100%);
+        }
+
+        .card.citation {
+            border-left-color: var(--info);
+            background: linear-gradient(to right, #eff6ff 0%, var(--bg-light) 100%);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .info-box {
+            padding: 1.8rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 5px solid;
+        }
+
+        .info-box.success {
+            background: #f0fdf4;
+            border-color: var(--success);
+        }
+
+        .info-box.warning {
+            background: #fffbeb;
+            border-color: var(--warning);
+        }
+
+        .info-box.danger {
+            background: #fef2f2;
+            border-color: var(--danger);
+        }
+
+        .info-box.info {
+            background: #eff6ff;
+            border-color: var(--info);
+        }
+
+        .info-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .check-list li {
+            padding: 0.75rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .check-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            position: relative;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .activity-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid var(--info);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .activity-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--academic);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .timer-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--academic);
+            font-family: monospace;
+        }
+
+        .timer-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .timer-btn.start {
+            background: var(--success);
+            color: white;
+        }
+
+        .timer-btn.reset {
+            background: var(--warning);
+            color: white;
+        }
+
+        .timer-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--academic);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--academic);
+            color: var(--academic);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .section-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid var(--border);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border-color: var(--academic);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--academic);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: var(--academic);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            background: white;
+        }
+
+        .comparison-table tr:hover td {
+            background: var(--bg-light);
+        }
+
+        .example-box {
+            background: #f8fafc;
+            border: 2px solid var(--secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .example-box h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prompt-example {
+            background: white;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>📚 Hafta 9: Research & Academic Writing with AI</h1>
+                    <p class="header-subtitle">Yapay Zeka ile Araştırma ve Akademik Yazım</p>
+                    <p class="academic-quote">"The best research is not just about finding answers, but asking better questions." - Unknown</p>
+                </div>
+                <div class="instructor-info">
+                    👨‍🏫 Dr. Ersin Gündeğer<br>
+                    📧 ersin.gundeger@istun.edu.tr
+                </div>
+            </div>
+            
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="showSection('intro')">🏠 Giriş</button>
+                <button class="nav-tab" onclick="showSection('literature')">📖 Literatür Tarama</button>
+                <button class="nav-tab" onclick="showSection('critical')">🔍 Eleştirel Okuma</button>
+                <button class="nav-tab" onclick="showSection('citation')">📝 Kaynak Gösterme</button>
+                <button class="nav-tab" onclick="showSection('writing')">✍️ Akademik Yazım</button>
+                <button class="nav-tab" onclick="showSection('handson')">💻 Uygulama</button>
+                <button class="nav-tab" onclick="showSection('project')">🎯 Final Projesi</button>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Section 1: Intro -->
+            <section id="intro" class="section active">
+                <div class="section-header">
+                    <span class="section-icon">🎓</span>
+                    <div>
+                        <h2 class="section-title">Hoş Geldiniz!</h2>
+                        <p class="section-subtitle">Akademik yazımda AI'nın gücünü keşfedin</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>📌 Bu Hafta Ne Öğreneceğiz?</h3>
+                    <ul class="check-list">
+                        <li>AI destekli literatür tarama stratejileri</li>
+                        <li>Bilimsel makaleleri hızlı ve etkili okuma teknikleri</li>
+                        <li>Güvenilir kaynak seçimi ve eleştirel değerlendirme</li>
+                        <li>Citation management ve referans düzenleme</li>
+                        <li>Farklı akademik yazım türleri (abstract, introduction, discussion)</li>
+                        <li>Final projesi için research framework</li>
+                    </ul>
+                </div>
+
+                <div class="card research">
+                    <h3 class="card-title">🤔 Neden Bu Önemli?</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Sağlık bilimlerinde çalışan bir profesyonel olarak, sürekli güncel literatürü takip etmek, 
+                        kanıt temelli kararlar almak ve bulgularınızı etkili şekilde iletmek zorundasınız. 
+                        <strong>AI araçları</strong> bu süreçleri hızlandırabilir, ancak doğru kullanılmazsa 
+                        akademik dürüstlük ve kalite sorunlarına yol açabilir.
+                    </p>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>⚠️ Kritik Uyarı: Akademik Dürüstlük</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        AI, <strong>asistanınızdır</strong>, yazarınız değil! AI'nın ürettiği her şeyi:
+                    </p>
+                    <ul style="margin-top: 1rem; margin-left: 2rem; line-height: 2;">
+                        <li><strong>Doğrulayın</strong> (fact-check yapın)</li>
+                        <li><strong>Kaynak kontrol edin</strong> (hallüsinasyon olabilir)</li>
+                        <li><strong>Kendinize uyarlayın</strong> (copy-paste değil)</li>
+                        <li><strong>Şeffaf olun</strong> (AI kullanımını belirtin)</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">🎯 Öğrenme Hedefleri</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">🔎</div>
+                        <div class="tool-name">Etkili Araştırma</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            Doğru soruları sorun, doğru yerlerde arayın
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📊</div>
+                        <div class="tool-name">Kritik Analiz</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            Bilimsel makaleleri değerlendirin ve sentezleyin
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">✏️</div>
+                        <div class="tool-name">Profesyonel Yazım</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            Açık, öz ve etkili akademik metinler yazın
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🤖</div>
+                        <div class="tool-name">AI Entegrasyonu</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem;">
+                            AI'yı etik ve etkili şekilde kullanın
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card writing">
+                    <h3 class="card-title">💡 Dersin Felsefesi</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Bu ders, size "AI ile nasıl yazılır?" değil, "AI ile nasıl daha iyi 
+                        <strong>düşünülür</strong> ve <strong>araştırılır</strong>?" öğretecek. 
+                        AI, düşünce sürecinizi hızlandıran ve zenginleştiren bir araç. Ama asıl 
+                        değeri yaratan, <strong>sizin eleştirel düşünce ve alanınızdaki uzmanlığınız</strong>.
+                    </p>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-primary" onclick="showSection('literature')">Başlayalım! →</button>
+                </div>
+            </section>
+
+            <!-- Section 2: Literature Review -->
+            <section id="literature" class="section">
+                <div class="section-header">
+                    <span class="section-icon">📖</span>
+                    <div>
+                        <h2 class="section-title">Literatür Tarama Stratejileri</h2>
+                        <p class="section-subtitle">AI ile etkili kaynak bulma ve yönetme</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>📚 Literatür Taraması Nedir?</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Literatür taraması, belirli bir konuda mevcut bilimsel bilgiyi sistematik olarak 
+                        gözden geçirme sürecidir. <strong>Amaç:</strong> Neyin bilindiğini, neyin bilinmediğini, 
+                        ve araştırma boşluklarının nerede olduğunu anlamak.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">🔍 Literatür Tarama Süreci</h3>
+
+                <div class="step-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Araştırma Sorusunu Tanımlayın</h4>
+                            <p style="line-height: 1.8;">
+                                Önce <strong>net bir soru</strong> formüle edin. Örnek:<br>
+                                ❌ "Diyet ve sağlık" (çok geniş)<br>
+                                ✅ "Ketojenik diyetin tip 2 diyabet hastalarında glisemik kontrol üzerine etkisi nedir?"
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Anahtar Kelimeleri Belirleyin</h4>
+                            <p style="line-height: 1.8;">
+                                Arama terimlerinizi stratejik seçin:<br>
+                                • Ana kavramlar (ketogenic diet, type 2 diabetes)<br>
+                                • Eşanlamlılar (keto diet, T2D, glycemic control)<br>
+                                • MeSH terimleri (PubMed'de)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Doğru Veritabanlarını Seçin</h4>
+                            <p style="line-height: 1.8;">
+                                Sağlık bilimleri için temel kaynaklar:<br>
+                                • <strong>PubMed/MEDLINE:</strong> Tıp ve sağlık bilimleri<br>
+                                • <strong>Google Scholar:</strong> Geniş kapsam, tüm disiplinler<br>
+                                • <strong>Web of Science:</strong> Yüksek etkili yayınlar<br>
+                                • <strong>Cochrane Library:</strong> Sistematik incelemeler
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Tarama ve Filtreleme</h4>
+                            <p style="line-height: 1.8;">
+                                Sonuçları değerlendirin:<br>
+                                • Başlıkları tarayın<br>
+                                • Abstract'ları okuyun<br>
+                                • Alakalı olanları tam metin okuyun<br>
+                                • Kaynak takibi yapın (referansları inceleyin)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Organize Edin ve Sentezleyin</h4>
+                            <p style="line-height: 1.8;">
+                                Bulguları düzenleyin:<br>
+                                • Tematik gruplama<br>
+                                • Kronolojik sıralama<br>
+                                • Metodolojik karşılaştırma<br>
+                                • Sentez ve boşlukları belirleme
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">🤖 AI ile Literatür Tarama</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">🔬</div>
+                        <div class="tool-name">Consensus AI</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Ne yapar:</strong> 200M+ bilimsel makaleyi arar, sentezler<br>
+                            <strong>Güçlü yönü:</strong> Kanıt tabanlı yanıtlar, kaynak gösterimi<br>
+                            <strong>Link:</strong> consensus.app
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🧠</div>
+                        <div class="tool-name">Elicit</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Ne yapar:</strong> Research questions'a cevap arar, paper summarize eder<br>
+                            <strong>Güçlü yönü:</strong> Tablo formatında bulgular<br>
+                            <strong>Link:</strong> elicit.com
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📚</div>
+                        <div class="tool-name">Perplexity AI</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Ne yapar:</strong> Web + akademik kaynak arama<br>
+                            <strong>Güçlü yönü:</strong> Güncel bilgi, kaynak linkleri<br>
+                            <strong>Link:</strong> perplexity.ai
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🎯</div>
+                        <div class="tool-name">ChatGPT/Claude Scholar Mode</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Ne yapar:</strong> Anahtar kelime önerileri, sentez<br>
+                            <strong>Güçlü yönü:</strong> Esnek, konuşkan, brainstorming<br>
+                            <strong>Uyarı:</strong> Kaynakları doğrulayın!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>💬 Örnek Prompt: Literatür Tarama Başlatma</h4>
+                    <div class="prompt-example">
+"Tip 2 diyabet hastalarında ketojenik diyet müdahalelerinin glisemik kontrol üzerine 
+etkilerini araştırıyorum. Bana şunları yardımcı ol:
+
+1. Bu konuda en alakalı anahtar kelimeleri listele (İngilizce ve MeSH terimleri)
+2. Son 5 yıldaki önemli çalışmaları özetle
+3. Ana bulguları ve görüş ayrılıklarını belirle
+4. Araştırma boşluklarını öner
+
+Format: Her çalışma için özet, metodoloji, bulgular, ve klinik önemi"
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>⚠️ AI Literatür Taramasında Dikkat Edilecekler</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Hallüsinasyon Riski:</strong> AI olmayan makaleler "uydurabilirverirbilir"</li>
+                        <li><strong>Güncellik:</strong> Bazı AI'lar eski veriye dayalı (cutoff date)</li>
+                        <li><strong>Bias:</strong> AI'nın eğitim verisindeki önyargılar</li>
+                        <li><strong>Tam Metin Erişimi:</strong> AI abstract'a erişebilir, full text'e değil</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--danger);">
+                        ✅ Çözüm: AI'dan gelen HER kaynağı manuel kontrol edin (DOI, PubMed ID)
+                    </p>
+                </div>
+
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3 class="activity-title">🎯 Aktivite 1: Kendi Konunuzda Literatür Tarama</h3>
+                        <div class="timer">
+                            <span id="literature-timer" class="timer-display">15:00</span>
+                            <button class="timer-btn start" onclick="startTimer('literature', 900)">▶ Başlat</button>
+                            <button class="timer-btn reset" onclick="resetTimer('literature', 900)">↻ Sıfırla</button>
+                        </div>
+                    </div>
+                    <p style="margin: 1rem 0; line-height: 1.8;">
+                        <strong>Görev:</strong> Final projeniz için bir araştırma sorusu seçin ve AI destekli 
+                        literatür taraması yapın.
+                    </p>
+                    <ol style="margin-left: 2rem; line-height: 2;">
+                        <li>Araştırma sorunuzu formüle edin (PICO formatı kullanın)</li>
+                        <li>3 farklı AI aracı kullanarak anahtar kelimeler belirleyin</li>
+                        <li>5-10 alakalı makale bulun (AI + manuel arama)</li>
+                        <li>Her makalenin DOI'sini doğrulayın</li>
+                        <li>1 paragraf sentez yazın</li>
+                    </ol>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('intro')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('critical')">Eleştirel Okuma →</button>
+                </div>
+            </section>
+
+            <!-- Section 3: Critical Reading -->
+            <section id="critical" class="section">
+                <div class="section-header">
+                    <span class="section-icon">🔍</span>
+                    <div>
+                        <h2 class="section-title">Eleştirel Okuma ve Değerlendirme</h2>
+                        <p class="section-subtitle">Bilimsel makaleleri analiz etme sanatı</p>
+                    </div>
+                </div>
+
+                <div class="card research">
+                    <h3 class="card-title">🎯 Eleştirel Okuma Nedir?</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Eleştirel okuma, bir metnin <strong>ne dediğini</strong> anlamanın ötesinde, 
+                        <strong>nasıl dediğini</strong>, <strong>neden dediğini</strong>, ve 
+                        <strong>ne kadar güvenilir olduğunu</strong> sorgulama sürecidir.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📋 Makale Değerlendirme Checklist</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Kriter</th>
+                            <th>Sorulacak Sorular</th>
+                            <th>Kırmızı Bayraklar 🚩</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Yazar Kredibilitesi</strong></td>
+                            <td>
+                                • Kim yazmış?<br>
+                                • Alanda uzmanlığı var mı?<br>
+                                • Çıkar çatışması var mı?
+                            </td>
+                            <td>
+                                • Bilinmeyen yazarlar<br>
+                                • Açıklanmamış çıkar çatışmaları<br>
+                                • Predatory journal
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dergi Kalitesi</strong></td>
+                            <td>
+                                • Peer-reviewed mi?<br>
+                                • Impact factor nedir?<br>
+                                • Güvenilir bir publisher mı?
+                            </td>
+                            <td>
+                                • Predatory journal<br>
+                                • Düşük impact factor<br>
+                                • Pay-to-publish modeli
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Metodoloji</strong></td>
+                            <td>
+                                • Çalışma dizaynı uygun mu?<br>
+                                • Örneklem büyüklüğü yeterli mi?<br>
+                                • Kontrol grubu var mı?
+                            </td>
+                            <td>
+                                • Belirsiz metodoloji<br>
+                                • Küçük örneklem<br>
+                                • Zayıf istatistik
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bulgular ve Yorum</strong></td>
+                            <td>
+                                • Sonuçlar netverilerle mi destekleniyor?<br>
+                                • İstatistiksel anlamlılık var mı?<br>
+                                • Yorumlar dengeli mi?
+                            </td>
+                            <td>
+                                • Abartılı iddialar<br>
+                                • Cherry-picking data<br>
+                                • Korelasyon = nedensellik hatası
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Limitasyonlar</strong></td>
+                            <td>
+                                • Yazarlar limitleri belirtmiş mi?<br>
+                                • Bias kaynakları tartışılmış mı?<br>
+                                • Genellenebilirlik sınırları?
+                            </td>
+                            <td>
+                                • Limitasyon bahsedilmemiş<br>
+                                • Aşırı iyimser sonuçlar<br>
+                                • Bias acknowledge edilmemiş
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">🧠 AI ile Eleştirel Okuma</h3>
+
+                <div class="info-box success">
+                    <h3>✅ AI Ne Yapabilir?</h3>
+                    <ul class="check-list">
+                        <li><strong>Özetleme:</strong> Uzun makaleleri hızlı özet</li>
+                        <li><strong>Ana Bulguları Çıkarma:</strong> Key findings listeleme</li>
+                        <li><strong>Metodoloji Analizi:</strong> Güçlü/zayıf yönleri belirleme</li>
+                        <li><strong>Karşılaştırma:</strong> Birden fazla makaleyi kıyaslama</li>
+                        <li><strong>Jargon Açıklama:</strong> Teknik terimleri basitleştirme</li>
+                    </ul>
+                </div>
+
+                <div class="info-box danger">
+                    <h3>❌ AI Ne Yapamaz?</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Derin Eleştirel Değerlendirme:</strong> Metodolojik nüansları anlamak</li>
+                        <li><strong>Alan Spesifik Expertise:</strong> Klinik pratik bilgisi</li>
+                        <li><strong>Etik Değerlendirme:</strong> Araştırma etiği sorunları</li>
+                        <li><strong>Güncel Bağlam:</strong> En yeni gelişmeler ışığında yorumlama</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>💬 Örnek Prompt: Makale Eleştirel Analiz</h4>
+                    <div class="prompt-example">
+"Aşağıdaki makaleyi eleştirel olarak analiz et:
+
+[Makale başlığı, abstract, veya full text]
+
+Lütfen şunları değerlendir:
+1. GÜÇLÜ YÖNLER: Metodoloji, bulgular, istatistik açısından
+2. ZAYIF YÖNLER: Limitasyonlar, bias kaynakları, örneklem sorunları
+3. KLINIK ÖNEM: Pratikte nasıl uygulanabilir?
+4. GÜVENİLİRLİK: 1-10 arası puan ver ve gerekçendir
+5. TAKİP SORULARI: Hangi sorular cevaplanmamış?
+
+Format: Bullet points, net ve öz"
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">📖 Hızlı Okuma Stratejisi</h3>
+
+                <div class="step-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Title & Abstract (2 dk)</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Amaç:</strong> Bu makale benim konumla alakalı mı?<br>
+                                Başlık + Abstract okuyun. İlgisizse atın, ilgiliyse devam edin.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Introduction & Conclusion (5 dk)</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Amaç:</strong> Ana mesaj ne?<br>
+                                Giriş (araştırma sorusu) + Sonuç (ana bulgular) okuyun.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Figures & Tables (3 dk)</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Amaç:</strong> Veri kalitesi nasıl?<br>
+                                Grafik ve tabloları inceleyin. Sonuçlar güçlü mü?
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Methods (10 dk)</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Amaç:</strong> Metodoloji sağlam mı?<br>
+                                Detaylı okuma. Dizayn, örneklem, istatistik değerlendirin.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Full Reading (30+ dk)</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Amaç:</strong> Derinlemesine anlama<br>
+                                Eğer makale çok önemliyse, baştan sona okuyun. Not alın.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3 class="activity-title">🎯 Aktivite 2: Makale Eleştirel Analiz</h3>
+                        <div class="timer">
+                            <span id="critical-timer" class="timer-display">20:00</span>
+                            <button class="timer-btn start" onclick="startTimer('critical', 1200)">▶ Başlat</button>
+                            <button class="timer-btn reset" onclick="resetTimer('critical', 1200)">↻ Sıfırla</button>
+                        </div>
+                    </div>
+                    <p style="margin: 1rem 0; line-height: 1.8;">
+                        <strong>Görev:</strong> Aktivite 1'de bulduğunuz makalelerden birini AI ile analiz edin.
+                    </p>
+                    <ol style="margin-left: 2rem; line-height: 2;">
+                        <li>Makaleyi AI'ya yükleyin veya abstract'ını yapıştırın</li>
+                        <li>Yukarıdaki prompt'u kullanarak eleştirel analiz isteyin</li>
+                        <li>AI'nın değerlendirmesini kendi bilginizle karşılaştırın</li>
+                        <li>Checklist'i manuel doldurun</li>
+                        <li>Sonuçları not edin: AI ne gördü, ne kaçırdı?</li>
+                    </ol>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('literature')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('citation')">Kaynak Gösterme →</button>
+                </div>
+            </section>
+
+            <!-- Section 4: Citation Management -->
+            <section id="citation" class="section">
+                <div class="section-header">
+                    <span class="section-icon">📝</span>
+                    <div>
+                        <h2 class="section-title">Kaynak Gösterme ve Atıf Yönetimi</h2>
+                        <p class="section-subtitle">Akademik dürüstlük ve referans düzenleme</p>
+                    </div>
+                </div>
+
+                <div class="info-box danger">
+                    <h3>⚠️ Neden Kaynak Göstermek Zorunludur?</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Akademik Dürüstlük:</strong> Başkasının fikrine hak vermek</li>
+                        <li><strong>İntihal Önleme:</strong> Plagiarism cezası ağırdır (sınıfta kalma, disiplin)</li>
+                        <li><strong>Güvenilirlik:</strong> İddialarınızı kanıtlarla desteklemek</li>
+                        <li><strong>Takip Edilebilirlik:</strong> Okuyucuların kaynağa ulaşması</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📖 Popüler Atıf Stilleri</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">🔬</div>
+                        <div class="tool-name">APA Style</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Kullanım:</strong> Sosyal bilimler, psikoloji, eğitim<br>
+                            <strong>Format:</strong> (Smith, 2020)<br>
+                            <strong>Örnek:</strong> Obesity is increasing (WHO, 2022).
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🧬</div>
+                        <div class="tool-name">Vancouver Style</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Kullanım:</strong> Tıp, sağlık bilimleri<br>
+                            <strong>Format:</strong> Numaralı [1]<br>
+                            <strong>Örnek:</strong> Recent studies [1,2] show...
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📚</div>
+                        <div class="tool-name">Harvard Style</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Kullanım:</strong> İngiliz üniversiteleri<br>
+                            <strong>Format:</strong> (Smith 2020)<br>
+                            <strong>Örnek:</strong> As noted by Jones (2021)...
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🔢</div>
+                        <div class="tool-name">IEEE Style</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Kullanım:</strong> Mühendislik, teknoloji<br>
+                            <strong>Format:</strong> [1] köşeli parantez<br>
+                            <strong>Örnek:</strong> AI applications [3] are expanding.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card citation">
+                    <h3 class="card-title">💡 Hangi Stili Kullanmalıyım?</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        <strong>Eczacılık:</strong> Vancouver (genellikle)<br>
+                        <strong>Beslenme:</strong> APA veya Vancouver<br>
+                        <strong>Hemşirelik:</strong> APA veya Vancouver<br>
+                        <br>
+                        ⚠️ <strong>Önemli:</strong> Hedef derginin/dersin talimatlarını takip edin!
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">🛠️ Atıf Yönetim Araçları</h3>
+
+                <div class="step-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Zotero (ÖNERİLİR ⭐)</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Artıları:</strong> Ücretsiz, açık kaynak, browser eklentisi, çok format desteği<br>
+                                <strong>Eksileri:</strong> Arayüz biraz eski<br>
+                                <strong>Link:</strong> zotero.org
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4 class="step-title">Mendeley</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Artıları:</strong> PDF okuma+not alma, sosyal network, Elsevier desteği<br>
+                                <strong>Eksileri:</strong> Free versiyonda storage limiti<br>
+                                <strong>Link:</strong> mendeley.com
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4 class="step-title">EndNote</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Artıları:</strong> Profesyonel, güçlü özellikler<br>
+                                <strong>Eksileri:</strong> Ücretli, öğrenme eğrisi<br>
+                                <strong>Link:</strong> endnote.com
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4 class="step-title">AI-Powered: Litmaps, Research Rabbit</h4>
+                            <p style="line-height: 1.8;">
+                                <strong>Artıları:</strong> Görsel harita, connected papers, AI tavsiyeler<br>
+                                <strong>Eksileri:</strong> Yeni araçlar, tam özellik değil<br>
+                                <strong>Link:</strong> litmaps.com, researchrabbitapp.com
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">🤖 AI ile Atıf Yönetimi</h3>
+
+                <div class="example-box">
+                    <h4>💬 Örnek Prompt 1: Referans Formatı Dönüştürme</h4>
+                    <div class="prompt-example">
+"Aşağıdaki kaynağı APA 7th edition formatına çevir:
+
+Smith J, Jones M. The impact of ketogenic diet on glycemic control in type 2 diabetes. 
+Diabetes Care. 2022;45(3):456-462.
+
+Sonra aynı kaynağı Vancouver formatına da çevir."
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>💬 Örnek Prompt 2: In-Text Citation Ekleme</h4>
+                    <div class="prompt-example">
+"Bu paragrafı APA formatında in-text citation ekleyerek yeniden yaz:
+
+'Recent studies show that ketogenic diets can improve glycemic control in diabetic patients. 
+The mechanism involves reduced carbohydrate intake and increased fat oxidation. However, 
+long-term effects remain unclear.'
+
+Kaynaklar:
+1. Smith et al. (2022) - ketogenic diet study
+2. Johnson & Lee (2021) - mechanism study
+3. Brown (2023) - long-term effects review"
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>⚠️ AI Atıf Yönetiminde Dikkat!</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Format Hataları:</strong> AI bazen yanlış format üretir → manuel kontrol</li>
+                        <li><strong>Sahte Kaynaklar:</strong> AI olmayan referanslar uyduramaz → DOI kontrolü</li>
+                        <li><strong>Güncel Kurallar:</strong> APA 7th gibi güncel versiyonları belirtin</li>
+                        <li><strong>Özel Durumlar:</strong> Web sayfaları, dataset'ler için özel kurallar</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--danger);">
+                        ✅ Altın Kural: AI'nın ürettiği HER referansı manuel doğrulayın!
+                    </p>
+                </div>
+
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this, 'citation-code')">📋 Kopyala</button>
+                    <pre id="citation-code">
+# Python ile DOI Doğrulama (basit örnek)
+
+import requests
+
+def validate_doi(doi):
+    """DOI'nin gerçek olup olmadığını kontrol et"""
+    url = f"https://api.crossref.org/works/{doi}"
+    response = requests.get(url)
+    
+    if response.status_code == 200:
+        data = response.json()
+        title = data['message']['title'][0]
+        authors = data['message']['author']
+        print(f"✅ Valid DOI!")
+        print(f"Title: {title}")
+        print(f"Authors: {[f\"{a['given']} {a['family']}\" for a in authors]}")
+        return True
+    else:
+        print("❌ Invalid DOI!")
+        return False
+
+# Kullanım
+doi = "10.1234/example.doi"  # Gerçek DOI girin
+validate_doi(doi)
+</pre>
+                </div>
+
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3 class="activity-title">🎯 Aktivite 3: Referans Listesi Oluşturma</h3>
+                        <div class="timer">
+                            <span id="citation-timer" class="timer-display">15:00</span>
+                            <button class="timer-btn start" onclick="startTimer('citation', 900)">▶ Başlat</button>
+                            <button class="timer-btn reset" onclick="resetTimer('citation', 900)">↻ Sıfırla</button>
+                        </div>
+                    </div>
+                    <p style="margin: 1rem 0; line-height: 1.8;">
+                        <strong>Görev:</strong> Bulduğunuz 5-10 makale için referans listesi oluşturun.
+                    </p>
+                    <ol style="margin-left: 2rem; line-height: 2;">
+                        <li>Zotero'yu indirin veya online citation tool kullanın</li>
+                        <li>Makalelerinizi sisteme ekleyin (DOI veya PMID ile)</li>
+                        <li>APA formatında referans listesi oluşturun</li>
+                        <li>Aynı listeyi Vancouver formatına çevirin (AI yardımıyla)</li>
+                        <li>Her iki listeyi de kaydedin - final projesinde kullanacaksınız</li>
+                    </ol>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('critical')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('writing')">Akademik Yazım →</button>
+                </div>
+            </section>
+
+            <!-- Section 5: Academic Writing -->
+            <section id="writing" class="section">
+                <div class="section-header">
+                    <span class="section-icon">✍️</span>
+                    <div>
+                        <h2 class="section-title">Akademik Yazım Teknikleri</h2>
+                        <p class="section-subtitle">AI destekli profesyonel yazım</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>📝 İyi Akademik Yazımın 7 İlkesi</h3>
+                    <ul class="check-list">
+                        <li><strong>Netlik:</strong> Açık, anlaşılır cümleler (jargon'a dikkat)</li>
+                        <li><strong>Öz:</strong> Gereksiz kelimeler kullanmayın (concise)</li>
+                        <li><strong>Objektiflik:</strong> Kişisel görüş değil, kanıt bazlı</li>
+                        <li><strong>Yapı:</strong> Mantıklı akış, paragraflar arası geçiş</li>
+                        <li><strong>Doğruluk:</strong> Kesin veriler, doğrulanmış bilgiler</li>
+                        <li><strong>Formal Ton:</strong> Akademik dil (slang yok, kontraksiyon yok)</li>
+                        <li><strong>Kaynak Desteği:</strong> Her iddia için referans</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📋 Akademik Metin Türleri</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">📄</div>
+                        <div class="tool-name">Abstract</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Uzunluk:</strong> 150-300 kelime<br>
+                            <strong>İçerik:</strong> Background, Methods, Results, Conclusion<br>
+                            <strong>Amaç:</strong> Çalışmanın hızlı özeti
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🎯</div>
+                        <div class="tool-name">Introduction</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Yapı:</strong> Genelden özele (funnel approach)<br>
+                            <strong>İçerik:</strong> Context → Gap → Research Question<br>
+                            <strong>Amaç:</strong> Neden bu çalışma önemli?
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🔬</div>
+                        <div class="tool-name">Methods</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Ton:</strong> Detaylı, teknik, reprodüksibilir<br>
+                            <strong>İçerik:</strong> Dizayn, participants, procedures, analysis<br>
+                            <strong>Amaç:</strong> Çalışma tekrarlanabilir mi?
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">💬</div>
+                        <div class="tool-name">Discussion</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Yapı:</strong> Findings → Interpretation → Implications<br>
+                            <strong>İçerik:</strong> Bulgular ne anlama geliyor?<br>
+                            <strong>Amaç:</strong> Bilimsel katkı nedir?
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">✏️ Akademik Yazımda Yaygın Hatalar</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Hata ❌</th>
+                            <th>Doğru ✅</th>
+                            <th>Açıklama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"I think that..."</td>
+                            <td>"Evidence suggests that..."</td>
+                            <td>1. tekil şahıs kullanmayın</td>
+                        </tr>
+                        <tr>
+                            <td>"A lot of studies show..."</td>
+                            <td>"Several studies (n=15) demonstrate..."</td>
+                            <td>Vague ifadeler yerine spesifik</td>
+                        </tr>
+                        <tr>
+                            <td>"This proves that..."</td>
+                            <td>"This suggests/indicates that..."</td>
+                            <td>Bilimde "proof" nadir, "evidence" var</td>
+                        </tr>
+                        <tr>
+                            <td>Uzun, karmaşık cümleler</td>
+                            <td>Kısa, net cümleler (15-20 kelime)</td>
+                            <td>Okunabilirlik artırın</td>
+                        </tr>
+                        <tr>
+                            <td>"It's important to note..."</td>
+                            <td>Direkt bilgiyi verin</td>
+                            <td>Filler phrases atmayın</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">🤖 AI ile Akademik Yazım</h3>
+
+                <div class="info-box success">
+                    <h3>✅ AI Akademik Yazımda Nasıl Yardımcı Olur?</h3>
+                    <ul class="check-list">
+                        <li><strong>Draft Oluşturma:</strong> İlk taslak hızlı yazma</li>
+                        <li><strong>Paraphrasing:</strong> Cümleleri farklı şekilde ifade etme</li>
+                        <li><strong>Grammar Check:</strong> Dilbilgisi hatalarını düzeltme</li>
+                        <li><strong>Tone Adjustment:</strong> Informal → Formal dönüşüm</li>
+                        <li><strong>Conciseness:</strong> Uzun metni kısaltma, öz yapma</li>
+                        <li><strong>Structure:</strong> Paragraf organizasyonu iyileştirme</li>
+                    </ul>
+                </div>
+
+                <div class="example-box">
+                    <h4>💬 Örnek Prompt 1: Abstract Yazımı</h4>
+                    <div class="prompt-example">
+"Aşağıdaki bilgileri kullanarak 250 kelimelik structured abstract yaz (APA formatı):
+
+BACKGROUND: Ketojenik diyetin tip 2 diyabet üzerine etkileri tartışmalı
+METHODS: RCT, n=150, 12 hafta, keto vs. standart diyet
+RESULTS: HbA1c %1.2 azalma (p<0.05), kilo kaybı 5.3 kg
+CONCLUSION: Kısa dönemde etkili ama uzun dönem takip gerekli
+
+Format: Background, Objective, Methods, Results, Conclusion bölümleriyle.
+Ton: Objektif, formal, net"
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>💬 Örnek Prompt 2: Introduction Yazımı</h4>
+                    <div class="prompt-example">
+"Aşağıdaki outline'ı kullanarak 3 paragraflık introduction yaz:
+
+Para 1: Tip 2 diyabet global problem (prevalence, burden)
+Para 2: Diyet müdahaleleri (geleneksel vs. alternatif yaklaşımlar)
+Para 3: Ketojenik diyet promise ve research gap
+→ Research question: Keto dietin T2D'deki kısa dönem etkinliği?
+
+Stil: Akademik, formal, 3rd person
+Uzunluk: ~500 kelime
+Referans: [Bu örnekler için X, Y, Z çalışmalarına atıfta bulun]"
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h4>💬 Örnek Prompt 3: Paraphrasing</h4>
+                    <div class="prompt-example">
+"Aşağıdaki cümleleri paraphrase et (plagiarism olmasın):
+
+Original: 'Ketogenic diets have gained popularity due to their potential benefits 
+in weight loss and metabolic health improvement.'
+
+Görev: 3 farklı versiyon yaz, hepsi akademik ton, orjinalden farklı kelimeler kullan.
+Sonra en iyi versiyonu seç ve nedenini açıkla."
+                    </div>
+                </div>
+
+                <div class="info-box danger">
+                    <h3>❌ AI ile Yazımda YAPMAYIN!</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Tam Copy-Paste:</strong> AI output'u olduğu gibi kullanmayın</li>
+                        <li><strong>Kaynak Kontrolsüz:</strong> AI'nın bulduğu "kaynakları" doğrulamadan eklemeyin</li>
+                        <li><strong>Orijinal Düşünce Yok:</strong> AI brainstorming için, yazım için değil</li>
+                        <li><strong>Etik İhlal:</strong> AI kullanımını gizlemek (gerekliyse belirtin)</li>
+                        <li><strong>Teknik Hata:</strong> Alan-spesifik bilgileri kontrol etmeden yazın</li>
+                    </ul>
+                </div>
+
+                <div class="card writing">
+                    <h3 class="card-title">📖 Etik AI Kullanımı: Nasıl Belirtilir?</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        <strong>Methods bölümünde:</strong><br>
+                        "AI language models (ChatGPT-4, Claude 3) were used to assist in literature 
+                        review, paraphrasing, and grammar checking. All AI-generated content was 
+                        verified by the authors for accuracy and appropriateness."
+                    </p>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        <strong>Acknowledgments:</strong><br>
+                        "The authors acknowledge the use of [AI tool name] for [specific task]. 
+                        All final decisions and intellectual content remain the responsibility of the authors."
+                    </p>
+                </div>
+
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3 class="activity-title">🎯 Aktivite 4: Mini Abstract Yazımı</h3>
+                        <div class="timer">
+                            <span id="writing-timer" class="timer-display">20:00</span>
+                            <button class="timer-btn start" onclick="startTimer('writing', 1200)">▶ Başlat</button>
+                            <button class="timer-btn reset" onclick="resetTimer('writing', 1200)">↻ Sıfırla</button>
+                        </div>
+                    </div>
+                    <p style="margin: 1rem 0; line-height: 1.8;">
+                        <strong>Görev:</strong> Final projeniz için bir abstract taslağı oluşturun.
+                    </p>
+                    <ol style="margin-left: 2rem; line-height: 2;">
+                        <li>Research question'ınızı netleştirin</li>
+                        <li>AI'dan outline isteyin (Background, Methods, Results, Conclusion)</li>
+                        <li>AI'ya ilk draft yazdırın (200-250 kelime)</li>
+                        <li>Kendiniz edit edin: AI'nın hatalarını, vague ifadeleri düzeltin</li>
+                        <li>Son versiyonu kaydedin (AI vs. Final karşılaştırmalı)</li>
+                    </ol>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('citation')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('handson')">Uygulama →</button>
+                </div>
+            </section>
+
+            <!-- Section 6: Hands-on Practice -->
+            <section id="handson" class="section">
+                <div class="section-header">
+                    <span class="section-icon">💻</span>
+                    <div>
+                        <h2 class="section-title">Pratik Uygulama: Research Workflow</h2>
+                        <p class="section-subtitle">Baştan sona AI destekli araştırma süreci</p>
+                    </div>
+                </div>
+
+                <div class="info-box info">
+                    <h3>🎯 Bu Aktivitede Ne Yapacağız?</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Gerçek bir research sorusunu baştan sona AI yardımıyla çözeceğiz. 
+                        Literatür taramasından abstract yazımına kadar tüm adımları uygulayarak, 
+                        <strong>AI-powered academic workflow</strong> deneyimi kazanacaksınız.
+                    </p>
+                </div>
+
+                <div class="activity-box">
+                    <div class="activity-header">
+                        <h3 class="activity-title">🚀 Büyük Aktivite: End-to-End Research Challenge</h3>
+                        <div class="timer">
+                            <span id="handson-timer" class="timer-display">45:00</span>
+                            <button class="timer-btn start" onclick="startTimer('handson', 2700)">▶ Başlat</button>
+                            <button class="timer-btn reset" onclick="resetTimer('handson', 2700)">↻ Sıfırla</button>
+                        </div>
+                    </div>
+                    
+                    <p style="margin: 1rem 0; line-height: 1.8; font-weight: 600;">
+                        <strong>Senaryo:</strong> Alanınızdan bir klinik soru seçin ve AI destekli mini literature review yapın.
+                    </p>
+
+                    <div class="step-container" style="margin-top: 2rem;">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Research Question Formulate Edin (10 dk)</h4>
+                                <p style="line-height: 1.8;">
+                                    <strong>Örnek Sorular (seçeneklerden birini seçin veya kendi sorunuzu yazın):</strong>
+                                </p>
+                                <ul style="margin-top: 0.5rem; line-height: 2;">
+                                    <li><strong>Eczacılık:</strong> "Probiyotiklerin antibiyotik ilişkili diyare önlemede etkinliği?"</li>
+                                    <li><strong>Beslenme:</strong> "Intermittent fasting'in obezitede etkili mi?"</li>
+                                    <li><strong>Hemşirelik:</strong> "Müzik terapisi postoperatif ağrıyı azaltır mı?"</li>
+                                </ul>
+                                <p style="margin-top: 1rem; line-height: 1.8;">
+                                    AI'dan PICO formatında soru yazdırmak için prompt kullanın.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Literatür Taraması (15 dk)</h4>
+                                <p style="line-height: 1.8;">
+                                    <strong>Adımlar:</strong>
+                                </p>
+                                <ul style="margin-top: 0.5rem; line-height: 2;">
+                                    <li>AI'dan anahtar kelimeler isteyin</li>
+                                    <li>Consensus/Elicit/Perplexity'de arama yapın</li>
+                                    <li>PubMed'de manuel arama (karşılaştırma için)</li>
+                                    <li>En alakalı 5-7 makale seçin</li>
+                                    <li>Her makale için: Title, Authors, Year, Main Finding not edin</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Eleştirel Değerlendirme (10 dk)</h4>
+                                <p style="line-height: 1.8;">
+                                    <strong>En önemli 2-3 makaleyi AI ile analiz edin:</strong>
+                                </p>
+                                <ul style="margin-top: 0.5rem; line-height: 2;">
+                                    <li>Metodoloji güçlü/zayıf yönleri</li>
+                                    <li>Sonuçlar tutarlı mı?</li>
+                                    <li>Limitasyonlar neler?</li>
+                                    <li>Bias var mı?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4 class="step-title">Sentez ve Yazım (10 dk)</h4>
+                                <p style="line-height: 1.8;">
+                                    <strong>AI yardımıyla 2 paragraf yazın:</strong>
+                                </p>
+                                <ul style="margin-top: 0.5rem; line-height: 2;">
+                                    <li><strong>Paragraf 1:</strong> Literatür özeti (ne buldunuz?)</li>
+                                    <li><strong>Paragraf 2:</strong> Sonuç ve clinical implication</li>
+                                </ul>
+                                <p style="margin-top: 1rem; line-height: 1.8;">
+                                    Referanslar ekleyin (en az 3 kaynak cite edin).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">📝 Sonuç Şablonu</h3>
+
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this, 'result-template')">📋 Kopyala</button>
+                    <pre id="result-template">
+═══════════════════════════════════════════
+RESEARCH MINI-REVIEW: [Başlık]
+═══════════════════════════════════════════
+
+1. RESEARCH QUESTION
+─────────────────────────────────────────
+[PICO formatında sorunuz]
+
+P (Population): 
+I (Intervention): 
+C (Comparison): 
+O (Outcome): 
+
+2. SEARCH STRATEGY
+─────────────────────────────────────────
+Keywords: [anahtar kelimeler]
+Databases: [hangi veritabanları]
+AI Tools Used: [Consensus, Elicit, etc.]
+Number of Papers Found: [X]
+Papers Selected: [Y]
+
+3. KEY FINDINGS
+─────────────────────────────────────────
+[Paragraf 1: Literatür özeti]
+
+Ana Bulgular:
+• [Bulgu 1]
+• [Bulgu 2]
+• [Bulgu 3]
+
+4. CRITICAL ANALYSIS
+─────────────────────────────────────────
+Güçlü Yönler:
+• [Örn: RCT dizayn, büyük örneklem]
+
+Zayıf Yönler/Limitasyonlar:
+• [Örn: kısa takip süresi]
+
+5. SYNTHESIS & CLINICAL IMPLICATION
+─────────────────────────────────────────
+[Paragraf 2: Ne anlama geliyor ve pratikte nasıl kullanılabilir?]
+
+6. REFERENCES (APA Format)
+─────────────────────────────────────────
+[5-7 referans]
+
+7. AI USAGE REFLECTION
+─────────────────────────────────────────
+Hangi AI Tools: [ChatGPT, Claude, Consensus...]
+Nasıl Yardımcı Oldu: [Hızlandırdı, fikir verdi...]
+Zorluklar: [Hallüsinasyon, kaynak doğrulama...]
+Öğrendiklerim: [AI'nın sınırları, güçlü yönleri...]
+
+═══════════════════════════════════════════
+</pre>
+                </div>
+
+                <div class="info-box success">
+                    <h3>💡 İpuçları</h3>
+                    <ul class="check-list">
+                        <li>Basit başlayın - ilk kez yapıyorsanız geniş konu seçmeyin</li>
+                        <li>AI'ya güvenin ama doğrulayın - her kaynağı kontrol edin</li>
+                        <li>Notlarınızı organize tutun - daha sonra final projede kullanacaksınız</li>
+                        <li>Süre yetmezse, ev ödevi olarak tamamlayın</li>
+                        <li>Grup çalışması yapabilirsiniz ama herkesin kendi outputu olmalı</li>
+                    </ul>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('writing')">← Geri</button>
+                    <button class="btn btn-primary" onclick="showSection('project')">Final Projesi →</button>
+                </div>
+            </section>
+
+            <!-- Section 7: Final Project -->
+            <section id="project" class="section">
+                <div class="section-header">
+                    <span class="section-icon">🎯</span>
+                    <div>
+                        <h2 class="section-title">Final Projesi: Research Paper</h2>
+                        <p class="section-subtitle">AI destekli mini akademik çalışma</p>
+                    </div>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>📌 Final Projesi Nedir?</h3>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        Bu dersin final projesi, <strong>AI destekli mini research paper</strong> yazmanızdır. 
+                        Konunuz sağlık bilimlerine dönük olmalı, AI araçlarını kullanarak literatür taraması, 
+                        eleştirel analiz ve profesyonel yazım becerilerinizi göstereceksiniz.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem; margin-bottom: 1.5rem;">📋 Proje Gereksinimleri</h3>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">📄</div>
+                        <div class="tool-name">Format</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Tip:</strong> Mini research paper veya literature review<br>
+                            <strong>Uzunluk:</strong> 2500-3000 kelime (referanslar hariç)<br>
+                            <strong>Stil:</strong> APA 7th edition<br>
+                            <strong>Format:</strong> PDF
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🎯</div>
+                        <div class="tool-name">Konu</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Alan:</strong> Eczacılık, Beslenme, veya Hemşirelik<br>
+                            <strong>Tip:</strong> Clinical question veya intervention study<br>
+                            <strong>Güncellik:</strong> Son 5 yıl literatürü<br>
+                            <strong>Orijinallik:</strong> Kendi perspektifiniz
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">🤖</div>
+                        <div class="tool-name">AI Kullanımı</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Gerekli:</strong> En az 3 farklı AI tool kullanın<br>
+                            <strong>Belgelensin:</strong> Hangi AI, hangi aşamada<br>
+                            <strong>Reflection:</strong> AI kullanımı hakkında 1 sayfa yazın<br>
+                            <strong>Etik:</strong> AI usage belirtimi
+                        </p>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon">📚</div>
+                        <div class="tool-name">Kaynaklar</div>
+                        <p style="color: var(--text-gray); margin-top: 0.5rem; line-height: 1.6;">
+                            <strong>Minimum:</strong> 15 peer-reviewed kaynak<br>
+                            <strong>Çeşitlilik:</strong> RCT, review, meta-analiz<br>
+                            <strong>Güncellik:</strong> En az %50'si son 3 yıl<br>
+                            <strong>Kalite:</strong> Güvenilir dergilerde
+                        </p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">📖 Proje Yapısı</h3>
+
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this, 'project-structure')">📋 Kopyala</button>
+                    <pre id="project-structure">
+═══════════════════════════════════════════
+FINAL PROJECT STRUCTURE
+═══════════════════════════════════════════
+
+1. TITLE PAGE
+─────────────────────────────────────────
+• Title (net, öz, keyword'ler dahil)
+• Your Name, Student ID
+• Course: UEC248 - AI Dialogue & Critical Thinking
+• Instructor: Dr. Ersin Gündeğer
+• Date
+
+2. ABSTRACT (250-300 words)
+─────────────────────────────────────────
+• Background
+• Objective
+• Methods (literature search strategy)
+• Key Findings
+• Conclusion
+
+3. INTRODUCTION (500-600 words)
+─────────────────────────────────────────
+• Paragraf 1: Geniş bağlam (Why this topic important?)
+• Paragraf 2: Mevcut literatür (What do we know?)
+• Paragraf 3: Research gap (What don't we know?)
+• Paragraf 4: Your research question/objective
+
+4. METHODS (300-400 words)
+─────────────────────────────────────────
+• Search Strategy
+  - Databases used (PubMed, Scholar, etc.)
+  - Keywords and search terms
+  - Inclusion/exclusion criteria
+  - AI tools used (Consensus, Elicit, etc.)
+• Selection Process
+  - Number of papers found
+  - Screening process
+  - Final number included
+• Quality Assessment (optional)
+
+5. RESULTS/FINDINGS (800-1000 words)
+─────────────────────────────────────────
+Organize by themes:
+• Theme 1: [Örn: Efficacy studies]
+  - Study 1 summary
+  - Study 2 summary
+  ...
+• Theme 2: [Örn: Safety/side effects]
+• Theme 3: [Örn: Patient satisfaction]
+
+Include a summary table of key studies
+
+6. DISCUSSION (600-700 words)
+─────────────────────────────────────────
+• Paragraf 1: Main findings özeti
+• Paragraf 2-3: Interpretation
+  - Bulgular ne anlama geliyor?
+  - Mevcut literatürle uyumlu mu?
+  - Çelişkiler var mı?
+• Paragraf 4: Clinical implications
+  - Pratikte nasıl kullanılabilir?
+• Paragraf 5: Limitations
+  - Bu review'in kısıtları
+  - Dahil edilen çalışmaların kısıtları
+
+7. CONCLUSION (200-250 words)
+─────────────────────────────────────────
+• Ana bulgular özet
+• Klinik önem
+• Future research directions
+
+8. REFERENCES
+─────────────────────────────────────────
+• APA 7th format
+• Minimum 15 kaynaklar
+• Alphabetical order
+
+9. APPENDIX A: AI USAGE REFLECTION (1 sayfa)
+─────────────────────────────────────────
+• Which AI tools you used?
+• How did they help at each stage?
+• What were the challenges?
+• What did you learn about AI limitations?
+• How did AI enhance (not replace) your work?
+
+10. APPENDIX B: SAMPLE PROMPTS (optional)
+─────────────────────────────────────────
+• 3-5 örnek prompt paylaşın
+
+═══════════════════════════════════════════
+</pre>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">✅ Değerlendirme Kriterleri</h3>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Kriter</th>
+                            <th>Puan</th>
+                            <th>Açıklama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Research Question</strong></td>
+                            <td>10%</td>
+                            <td>Net, spesifik, cevaplandırılabilir, klinik önemi var</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Literature Search</strong></td>
+                            <td>20%</td>
+                            <td>Kapsamlı arama, uygun veritabanları, AI etkin kullanımı</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Critical Analysis</strong></td>
+                            <td>25%</td>
+                            <td>Makaleleri değerlendirme, sentez, güçlü/zayıf yön analizi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Writing Quality</strong></td>
+                            <td>20%</td>
+                            <td>Netlik, yapı, akademik ton, dil bilgisi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>References & Citations</strong></td>
+                            <td>10%</td>
+                            <td>Doğru format, yeterli sayıda, güvenilir kaynaklar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Integration</strong></td>
+                            <td>10%</td>
+                            <td>Etik kullanım, çeşitli tools, iyi dokümantasyon</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reflection</strong></td>
+                            <td>5%</td>
+                            <td>AI kullanımı hakkında derin düşünme, öğrenme</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box info">
+                    <h3>📅 Önemli Tarihler</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li><strong>Topic Submission:</strong> [2 hafta sonra] - Research question onayı</li>
+                        <li><strong>Draft Submission (optional):</strong> [4 hafta sonra] - Feedback için</li>
+                        <li><strong>Final Submission:</strong> [6 hafta sonra] - Final deadline</li>
+                        <li><strong>Presentation:</strong> [Hafta 10] - 5 dakika sunum (opsiyonel bonus)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box success">
+                    <h3>💡 Başarı İpuçları</h3>
+                    <ul class="check-list">
+                        <li><strong>Erken başlayın:</strong> Son güne bırakmayın, iteratif süreç gerektirir</li>
+                        <li><strong>Tutarlı topic:</strong> İlgilendiğiniz, bildiğiniz bir konu seçin</li>
+                        <li><strong>AI'yı akıllıca kullanın:</strong> Her aşamada farklı AI tool deneyin</li>
+                        <li><strong>Doğrulayın:</strong> AI çıktısını körü körüne kullanmayın</li>
+                        <li><strong>Feedback alın:</strong> Draft'ınızı gönderin, ofis saatlerinde gelin</li>
+                        <li><strong>Kaynak kalitesi:</strong> Predatory journal'dan uzak durun</li>
+                        <li><strong>Okunabilirlik:</strong> Arkadaşınıza okutun, anlaşılıyor mu?</li>
+                    </ul>
+                </div>
+
+                <div class="info-box warning">
+                    <h3>⚠️ Yaygın Hatalar - Bunlardan Kaçının!</h3>
+                    <ul style="margin-top: 1rem; line-height: 2;">
+                        <li>❌ Çok geniş konu seçmek (örn: "diyabet ve beslenme" → çok geniş)</li>
+                        <li>❌ Eski kaynaklar kullanmak (10 yıl önceki çalışmalar)</li>
+                        <li>❌ AI'nın hallüsinasyon yaptığı kaynakları kontrol etmemek</li>
+                        <li>❌ Copy-paste AI text (plagiarism checker var!)</li>
+                        <li>❌ Referans formatında hata (APA kurallarına uyun)</li>
+                        <li>❌ AI usage reflection'ı atlama (5% kayıp)</li>
+                        <li>❌ Informal dil kullanmak ("I think" yerine "evidence suggests")</li>
+                    </ul>
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">📞 Yardım ve Destek</h3>
+
+                <div class="card">
+                    <h4 class="card-title">💬 Sorularınız mı var?</h4>
+                    <p style="margin-top: 1rem; line-height: 1.8;">
+                        <strong>Email:</strong> ersin.gundeger@istun.edu.tr<br>
+                        <strong>Konu:</strong> [Adınız] - Final Proje Sorusu<br>
+                        <strong>Office Hours:</strong> [Ders sonrası - randevu alın]<br>
+                        <br>
+                        Özellikle <strong>topic selection</strong> ve <strong>draft feedback</strong> için 
+                        erken iletişime geçin. Son hafta yetişmeyiz!
+                    </p>
+                </div>
+
+                <div class="section-nav">
+                    <button class="btn btn-outline" onclick="showSection('handson')">← Geri</button>
+                    <button class="btn btn-secondary" onclick="showSection('intro')">🏠 Başa Dön</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-size: 1.1rem; font-weight: 600;">📚 Yapay Zeka ile Diyalog, Prompt Mühendisliği ve Eleştirel Düşünme</p>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">Hafta 9: Research & Academic Writing with AI</p>
+            <p style="margin-top: 1.5rem; font-size: 1.05rem;">
+                👨‍🏫 <strong>Dr. Ersin Gündeğer</strong> | 
+                📧 <a href="mailto:ersin.gundeger@istun.edu.tr">ersin.gundeger@istun.edu.tr</a>
+            </p>
+            <p style="margin-top: 1.5rem; font-size: 0.95rem; font-style: italic; opacity: 0.85;">
+                "The best research is not just finding answers, but asking better questions with AI as your co-pilot." 🚀
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">
+                © 2024 İstanbul Sağlık ve Teknoloji Üniversitesi
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Section Navigation
+        let currentSection = 'intro';
+        const sections = ['intro', 'literature', 'critical', 'citation', 'writing', 'handson', 'project'];
+        
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            currentSection = sectionId;
+            updateProgress();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function updateProgress() {
+            const sectionIndex = sections.indexOf(currentSection);
+            const progress = ((sectionIndex + 1) / sections.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        // Timer Functionality
+        const timers = {};
+        
+        function startTimer(id, seconds) {
+            if (timers[id]) {
+                clearInterval(timers[id].interval);
+            }
+            
+            timers[id] = {
+                remaining: seconds,
+                interval: setInterval(() => {
+                    timers[id].remaining--;
+                    updateTimerDisplay(id);
+                    
+                    if (timers[id].remaining <= 0) {
+                        clearInterval(timers[id].interval);
+                        alert('⏰ Süre doldu! Aktiviteyi tamamladınız mı?');
+                    }
+                }, 1000)
+            };
+        }
+        
+        function resetTimer(id, seconds) {
+            if (timers[id]) {
+                clearInterval(timers[id].interval);
+            }
+            timers[id] = { remaining: seconds };
+            updateTimerDisplay(id);
+        }
+        
+        function updateTimerDisplay(id) {
+            const minutes = Math.floor(timers[id].remaining / 60);
+            const seconds = timers[id].remaining % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            document.getElementById(id + '-timer').textContent = display;
+        }
+        
+        // Copy Code Functionality
+        function copyCode(button, codeId) {
+            const code = document.getElementById(codeId).textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = '✓ Kopyalandı!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = '📋 Kopyala';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+        
+        // Initialize
+        updateProgress();
+        
+        // Initialize all timers
+        resetTimer('literature', 900);   // 15 min
+        resetTimer('critical', 1200);    // 20 min
+        resetTimer('citation', 900);     // 15 min
+        resetTimer('writing', 1200);     // 20 min
+        resetTimer('handson', 2700);     // 45 min
+    </script>
+</body>
+</html>
